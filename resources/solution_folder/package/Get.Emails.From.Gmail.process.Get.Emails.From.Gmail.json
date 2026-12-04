@@ -1,0 +1,33 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [
+      {
+        "name": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail.1.0.0.nupkg",
+        "kind": "Package",
+        "version": "1.0.0",
+        "url": "https://cloud.uipath.com/f7699509-ed74-4367-8a51-76c8b85274ea/efda85eb-ea29-44ed-8539-e116ce91ac65/orchestrator_/odata/Processes/UiPath.Server.Configuration.OData.DownloadPackage(key=\u0027Get.Emails.From.Gmail.process.Get.Emails.From.Gmail:1.0.0\u0027)?feedId=a646d340-e31c-4735-a8b1-a2d57d6f3c59",
+        "key": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail_1.0.0"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail.1.0.0.nupkg",
+      "fileReference": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail_1.0.0",
+      "name": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail",
+      "description": null
+    },
+    "locks": [],
+    "key": "Get.Emails.From.Gmail.process.Get.Emails.From.Gmail:1.0.0"
+  }
+}

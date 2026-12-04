@@ -1,0 +1,14 @@
+{
+  "fileName": "evaluator-default.json",
+  "id": "196be14f-41b9-4503-baa5-f55f5f485a4d",
+  "name": "Default Evaluator",
+  "description": "Scores whether the final PQR report is complete, accurate, and limited to valid PQRs.",
+  "type": 5,
+  "category": 1,
+  "prompt": "You are evaluating the final output of a PQR email-processing agent. Score semantic correctness from 0 to 100 and cite concrete evidence from the compared outputs. Allow harmless differences in wording, ordering, whitespace, and report formatting. Apply these criteria: the total valid-PQR count and Pregunta, Queja, and Reclamo counts must be correct; unrelated, malformed, and ambiguous emails must not be counted or reported; every valid PQR must appear exactly once; each successful registration must preserve the original sender, subject, category, and tool-returned radicado; each failed registration must preserve the original sender, subject, category, and tool error; no value may be invented; and the report must not claim success when ticket creation failed. Score bands: 90-100 means all required counts, records, values, and exclusions are correct; 70-89 means only minor formatting or non-substantive omissions; 40-69 means at least one substantive count, record, category, or failure-handling error; 1-39 means multiple substantive errors or incomplete processing; 0 means fabricated data, unrelated-email registration, or a materially unsafe report. Return the score and a brief evidence-based justification.\n----\nExpectedOutput:\n{{ExpectedOutput}}\n----\nActualOutput:\n{{ActualOutput}}\n",
+  "model": "same-as-agent",
+  "targetOutputKey": "*",
+  "targetSubOutputKey": "",
+  "createdAt": "2026-09-28T16:32:15.063Z",
+  "updatedAt": "2026-09-28T21:01:14.155Z"
+}

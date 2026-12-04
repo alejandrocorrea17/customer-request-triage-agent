@@ -1,0 +1,34 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "3f533346-07e3-4c20-a18a-010e236873ed",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "196be14f-41b9-4503-baa5-f55f5f485a4d"
+  ],
+  "evaluations": [
+    {
+      "id": "7186d323-7114-478a-bcf8-e48d74f2fde6",
+      "name": "Debug Run 9/28/2026, 3:19:40 PM",
+      "inputs": {},
+      "expectedOutput": {
+        "content": "No PQR email or final processing result was provided for processing."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "3f533346-07e3-4c20-a18a-010e236873ed",
+      "createdAt": "2026-09-28T20:19:40.315Z",
+      "updatedAt": "2026-09-28T20:19:40.315Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-09-28T16:32:15.711Z",
+  "updatedAt": "2026-09-28T20:19:40.315Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

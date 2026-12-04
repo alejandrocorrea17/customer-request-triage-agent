@@ -1,0 +1,12 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "43cca312-5656-473c-bc96-08df1807e6ac",
+  "Projects": [
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "PQR Agent Ecommerce/project.uiproj",
+      "Id": "6da45d36-318e-4a88-8f4e-fc594c2d343c"
+    }
+  ]
+}

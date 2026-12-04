@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "PQR Agent Ecommerce",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "6da45d36-318e-4a88-8f4e-fc594c2d343c",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "PQR Agent Ecommerce",
+      "description": null
+    },
+    "locks": [],
+    "key": "933c8564-37f6-4ca9-958c-fba12a3a7f8d"
+  }
+}

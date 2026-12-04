@@ -1,0 +1,55 @@
+{
+  "$resourceType": "tool",
+  "name": "Create Ticket",
+  "description": "Creates one external PQR ticket for a confirmed unique valid PQR. Use only after eligibility and classification; do not use for unrelated, malformed, ambiguous, or duplicate messages. Provide the original sender address, subject, sender body, and exactly one category: Pregunta, Queja, or Reclamo; the result contains the ticket/radicado or an error.",
+  "location": "external",
+  "type": "process",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "in_Body": {
+        "type": "string",
+        "description": "The complete message or request extracted from the email. Include the relevant content written by the sender, preserving its original meaning. Exclude email signatures, disclaimers, and unrelated metadata when clearly identifiable. Do not summarize or invent information."
+      },
+      "in_Category": {
+        "type": "string",
+        "description": "The category assigned to the PQR based on the email content. The value must be exactly one of the following: \"Pregunta\", \"Queja\", or \"Reclamo\"."
+      },
+      "in_From": {
+        "type": "string",
+        "description": "The email address of the person who submitted the PQR. Use the sender's email address from the original email's From field. Do not infer or modify the email address."
+      },
+      "in_Subject": {
+        "type": "string",
+        "description": "The original subject of the email containing the PQR. Use the Subject exactly as received in the email. Do not create, modify, or summarize the subject."
+      }
+    },
+    "required": [
+      "in_Body",
+      "in_Category",
+      "in_From",
+      "in_Subject"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "out_Result": {
+        "type": "string",
+        "description": "Ticket or radicado returned by the ticket process; use only the exact value returned and treat an absent value as a failed registration."
+      }
+    }
+  },
+  "settings": {},
+  "properties": {
+    "folderPath": "solution_folder",
+    "processName": "Create Ticket"
+  },
+  "guardrail": {
+    "policies": []
+  },
+  "id": "ce3fc4db-3a86-4f65-8df8-14855e6fa0e1",
+  "referenceKey": "7272f389-4142-4fb1-8da1-cc45f3203625",
+  "isEnabled": true,
+  "argumentProperties": {}
+}

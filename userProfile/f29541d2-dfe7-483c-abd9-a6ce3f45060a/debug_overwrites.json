@@ -1,0 +1,49 @@
+{
+  "docVersion": "1.0.0",
+  "tenants": [
+    {
+      "tenantKey": "efda85eb-ea29-44ed-8539-e116ce91ac65",
+      "resources": [
+        {
+          "solutionResourceKey": "4d42b828-589b-4cdb-baf1-f4c76bcb68a3",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "4d42b828-589b-4cdb-baf1-f4c76bcb68a3",
+            "resourceName": "Get Emails From Gmail",
+            "folderKey": "285f212b-0e41-43bb-a302-0141fddb480d",
+            "folderFullyQualifiedName": "alejocorrea17@gmail.com\u0027s workspace/Get Emails From Gmail",
+            "folderPath": "ec87f01b-11a4-427b-b2e1-c65ede8a513b.0f6d580d-d59e-43f4-b6eb-5caa72f2831a.285f212b-0e41-43bb-a302-0141fddb480d",
+            "type": "Reference",
+            "kind": "process"
+          }
+        },
+        {
+          "solutionResourceKey": "7272f389-4142-4fb1-8da1-cc45f3203625",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "7272f389-4142-4fb1-8da1-cc45f3203625",
+            "resourceName": "Create Ticket",
+            "folderKey": "36d0f229-afd3-4562-81c8-5d7f5106708a",
+            "folderFullyQualifiedName": "alejocorrea17@gmail.com\u0027s workspace/Create Ticket",
+            "folderPath": "ec87f01b-11a4-427b-b2e1-c65ede8a513b.0f6d580d-d59e-43f4-b6eb-5caa72f2831a.36d0f229-afd3-4562-81c8-5d7f5106708a",
+            "type": "Reference",
+            "kind": "process"
+          }
+        },
+        {
+          "solutionResourceKey": "8a2e91db-fd41-4f71-abb7-fd5daafdd879",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "8a2e91db-fd41-4f71-abb7-fd5daafdd879",
+            "resourceName": "Send Report Email",
+            "folderKey": "b453dc80-5d6b-445d-8e29-861908a207ec",
+            "folderFullyQualifiedName": "alejocorrea17@gmail.com\u0027s workspace/Send Report Email",
+            "folderPath": "ec87f01b-11a4-427b-b2e1-c65ede8a513b.0f6d580d-d59e-43f4-b6eb-5caa72f2831a.b453dc80-5d6b-445d-8e29-861908a207ec",
+            "type": "Reference",
+            "kind": "process"
+          }
+        }
+      ]
+    }
+  ]
+}

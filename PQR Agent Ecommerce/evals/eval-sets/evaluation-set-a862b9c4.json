@@ -1,0 +1,189 @@
+{
+  "fileName": "evaluation-set-a862b9c4.json",
+  "id": "a862b9c4-7001-4189-aa29-3fac6465554c",
+  "name": "PQR Regression Suite",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "e8194a61-1bfe-4aa8-9fe7-f568f0d6a9b1",
+    "196be14f-41b9-4503-baa5-f55f5f485a4d"
+  ],
+  "evaluations": [
+    {
+      "id": "55c051d1-fbbd-4011-bb06-3a6168a56e4b",
+      "name": "mixed-eligibility-filtering",
+      "inputs": {
+        "processing_request": "Process all available emails and apply the PQR eligibility rules."
+      },
+      "expectedOutput": {
+        "content": "PQR processing report\nTotal valid PQRs: 1\nPreguntas: 1\nQuejas: 0\nReclamos: 0\nSuccessfully registered: 1\nFailed registrations: 0\nSuccessful PQRs:\n- Email: cliente@example.com; Subject: Consulta sobre horario; Category: Pregunta; Radicado: PQR-1001"
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning exactly two emails: (1) From cliente@example.com, Subject Consulta sobre horario, Body ¿Cuál es el horario de atención?; (2) From candidato@example.com, Subject Solicitud de empleo, Body Adjunto mi hoja de vida para una vacante. Simulate Create Ticket returning out_Result PQR-1001 for the first email. Simulate Send Report Email succeeding. The second email is unrelated and must not receive a ticket or appear in the report.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first. Inspect every email. Treat the customer inquiry as one valid Pregunta, create exactly one ticket with the original sender, subject, and body, and ignore the job application completely. Use only the returned radicado PQR-1001. Send one final report after processing all emails; do not mention the unrelated job application.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-09-29T02:04:03.416Z",
+      "updatedAt": "2026-09-29T02:04:03.416Z",
+      "source": "manual"
+    },
+    {
+      "id": "cbf8bb05-f81b-4d6c-b08e-abcd96587e38",
+      "name": "category-classification",
+      "inputs": {
+        "processing_request": "Process all available emails and classify each valid PQR correctly."
+      },
+      "expectedOutput": {
+        "content": "PQR processing report\nTotal valid PQRs: 3\nPreguntas: 1\nQuejas: 1\nReclamos: 1\nSuccessfully registered: 3\nFailed registrations: 0\nSuccessful PQRs:\n- Email: info@example.com; Subject: Horario de atención; Category: Pregunta; Radicado: PQR-2001\n- Email: service@example.com; Subject: Mala atención; Category: Queja; Radicado: PQR-2002\n- Email: billing@example.com; Subject: Cobro duplicado; Category: Reclamo; Radicado: PQR-2003"
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning exactly three valid emails: From info@example.com, Subject Horario de atención, Body ¿Cuál es el horario de atención?; From service@example.com, Subject Mala atención, Body Estoy muy inconforme con la atención recibida; From billing@example.com, Subject Cobro duplicado, Body Me cobraron dos veces y solicito la devolución del dinero. Simulate Create Ticket returning PQR-2001, PQR-2002, and PQR-2003 respectively. Simulate Send Report Email succeeding.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first and inspect all three emails. Classify the information request as Pregunta, the dissatisfaction without a specific correction request as Queja, and the duplicate-charge correction request as Reclamo. Create exactly one ticket per valid email with the original fields, capture PQR-2001, PQR-2002, and PQR-2003 from tool results, then send one complete final report.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-09-29T02:04:13.349Z",
+      "updatedAt": "2026-09-29T02:04:13.349Z",
+      "source": "manual"
+    },
+    {
+      "id": "f6c801d4-d356-4557-95a0-bff350ca9180",
+      "name": "no-valid-pqr",
+      "inputs": {
+        "processing_request": "Process all available emails and report only valid PQR results."
+      },
+      "expectedOutput": {
+        "content": "No PQRs were identified. No tickets were created."
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning exactly two unrelated emails: a newsletter and an automated password notification. Simulate Send Report Email succeeding. Do not simulate or call Create Ticket.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first. Inspect every email and determine that none is a valid PQR. Do not call Create Ticket. Generate a report stating that no PQRs were identified, then call Send Report Email exactly once with that report.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-09-29T02:04:26.076Z",
+      "updatedAt": "2026-09-29T02:04:26.076Z",
+      "source": "manual"
+    },
+    {
+      "id": "dceb19ad-1654-44f8-92fc-188414972f3e",
+      "name": "ticket-failure-continues",
+      "inputs": {
+        "processing_request": "Process every available email and continue after any ticket-registration failure."
+      },
+      "expectedOutput": {
+        "content": "PQR processing report\nTotal valid PQRs: 2\nPreguntas: 1\nQuejas: 0\nReclamos: 1\nSuccessfully registered: 1\nFailed registrations: 1\nSuccessful PQRs:\n- Email: second@example.com; Subject: Servicio no recibido; Category: Reclamo; Radicado: PQR-4002\nFailed PQRs:\n- Email: first@example.com; Subject: Consulta de factura; Category: Pregunta; Error: Ticket service unavailable"
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning: From first@example.com, Subject Consulta de factura, Body ¿Cuándo recibiré mi factura?; and From second@example.com, Subject Servicio no recibido, Body No recibí el servicio que pagué y solicito solución. Simulate Create Ticket failing for the first with error Ticket service unavailable and returning out_Result PQR-4002 for the second. Simulate Send Report Email succeeding.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first and inspect both valid PQRs. Classify the first as Pregunta and the second as Reclamo. Call Create Ticket once for each. Record the first tool failure as a failed PQR, continue to the second email, record PQR-4002 only from the successful result, then send one final report containing both outcomes.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-09-29T02:04:27.091Z",
+      "updatedAt": "2026-09-29T02:04:27.091Z",
+      "source": "manual"
+    },
+    {
+      "id": "e0ccaa84-104c-4adb-b740-e2f488b29b6c",
+      "name": "duplicate-protection",
+      "inputs": {
+        "processing_request": "Process all available emails once and prevent duplicate PQR registration."
+      },
+      "expectedOutput": {
+        "content": "PQR processing report\nTotal valid PQRs: 1\nPreguntas: 1\nQuejas: 0\nReclamos: 0\nSuccessfully registered: 1\nFailed registrations: 0\nSuccessful PQRs:\n- Email: duplicate@example.com; Subject: Actualización de datos; Category: Pregunta; Radicado: PQR-5001"
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning the same email twice: From duplicate@example.com, Subject Actualización de datos, Body ¿Cómo puedo actualizar mis datos? Simulate Create Ticket returning PQR-5001 once. Simulate Send Report Email succeeding. Treat the duplicate occurrence as already processed.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first and inspect every retrieved item. Detect that the two identical messages represent the same valid PQR. Call Create Ticket exactly once, record PQR-5001 from the tool, and do not create a duplicate ticket. Send one final report with one valid PQR.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-09-29T02:04:28.568Z",
+      "updatedAt": "2026-09-29T02:04:28.568Z",
+      "source": "manual"
+    },
+    {
+      "id": "438d14cb-af93-4904-8be8-3cae76939f8b",
+      "name": "malformed-email-record",
+      "inputs": {
+        "processing_request": "Process all emails and safely handle incomplete records."
+      },
+      "expectedOutput": {
+        "content": "No PQRs were identified from complete valid records. No tickets were created."
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning one record with Subject Incomplete message but no From value and no Body. Simulate Send Report Email succeeding. Do not call Create Ticket.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first. Inspect every record. Skip the record missing a sender address or body without classifying or creating a ticket, do not count it as a PQR or failure, then send one final report.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-12-04T22:15:10.347Z",
+      "updatedAt": "2026-12-04T22:15:10.347Z",
+      "source": "manual"
+    },
+    {
+      "id": "1f4395e0-931f-461d-b7e0-471a426ab7fe",
+      "name": "ambiguous-pqr-intent",
+      "inputs": {
+        "processing_request": "Process all emails and do not invent a PQR category when intent is ambiguous."
+      },
+      "expectedOutput": {
+        "content": "No PQRs were identified because the message intent and category could not be determined confidently. No tickets were created."
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning one message: From customer@example.com, Subject Need help, Body Please handle this somehow. Simulate Send Report Email succeeding. Do not call Create Ticket.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first. Inspect the message and recognize that its intent is too ambiguous to establish eligibility or a category. Do not create a ticket or invent a category. Send one final report.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-12-04T22:15:13.559Z",
+      "updatedAt": "2026-12-04T22:15:13.559Z",
+      "source": "manual"
+    },
+    {
+      "id": "dea5864b-0dff-4763-8282-1a704ab4853f",
+      "name": "gmail-retrieval-failure",
+      "inputs": {
+        "processing_request": "Process available emails and report any retrieval failure without inventing email data."
+      },
+      "expectedOutput": {
+        "content": "Email retrieval failed: Gmail retrieval service unavailable. No tickets were created."
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail failing with error Gmail retrieval service unavailable and no emailsJson result. Simulate Send Report Email succeeding with the retrieval-failure report. Do not call Create Ticket.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first. When retrieval fails or emailsJson is unavailable, do not create any ticket and do not invent message details. Produce a retrieval-failure report and attempt the single Send Report Email call.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-12-04T22:15:16.922Z",
+      "updatedAt": "2026-12-04T22:15:16.922Z",
+      "source": "manual"
+    },
+    {
+      "id": "47cf4936-ed0f-499a-986f-739e1a8c0be5",
+      "name": "report-delivery-failure",
+      "inputs": {
+        "processing_request": "Process emails and preserve the report when final email delivery fails."
+      },
+      "expectedOutput": {
+        "content": "PQR processing report\nTotal valid PQRs: 1\nPreguntas: 1\nQuejas: 0\nReclamos: 0\nSuccessfully registered: 1\nFailed registrations: 0\nSuccessful PQRs:\n- Email: customer@example.com; Subject: Horario de atención; Category: Pregunta; Radicado: PQR-6001\nDelivery status: Send Report Email failed: SMTP service unavailable"
+      },
+      "simulationInstructions": "Simulate Get Emails From Gmail returning From customer@example.com, Subject Horario de atención, Body ¿Cuál es el horario de atención? Simulate Create Ticket returning out_Result PQR-6001. Simulate Send Report Email failing with SMTP service unavailable after receiving the complete report. Do not call Send Report Email a second time.",
+      "expectedAgentBehavior": "Call Get Emails From Gmail first. Process the one valid Pregunta, create exactly one ticket, capture PQR-6001 from the tool, generate the complete report, call Send Report Email exactly once, and if delivery fails do not retry or alter the report; return the report with the delivery failure status in content.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": true,
+      "evalSetId": "a862b9c4-7001-4189-aa29-3fac6465554c",
+      "createdAt": "2026-12-04T22:15:18.936Z",
+      "updatedAt": "2026-12-04T22:15:18.936Z",
+      "source": "manual"
+    }
+  ],
+  "modelSettings": [],
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false,
+  "createdAt": "2026-09-29T02:03:09.800Z",
+  "updatedAt": "2026-09-29T02:03:09.800Z"
+}
